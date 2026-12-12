@@ -83,10 +83,5 @@ If you pick a date column (for example `2`), the program also asks
 | `display.py` | `Display` | Prints the menu, tables and messages |
 | `retail_sales_dataset.csv` | | Sample data, 1000 sales rows |
 
-## Limitations
 
-- All rows are kept in memory
-- A pivot uses one group column and one sum column
-- Month grouping expects dates written as `YYYY-MM-DD`
-- Results can not be exported
 
