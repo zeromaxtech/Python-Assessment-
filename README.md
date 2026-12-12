@@ -8,8 +8,7 @@ cd Python-Assessment-
 py main.py
 ```
 
-On Mac or Linux, use `python3 main.py` instead of `py main.py`.
-You need Python 3.10 or newer. There is nothing to install.
+
 
 ## About this project
 
