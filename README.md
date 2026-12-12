@@ -24,8 +24,7 @@ column, or print the first rows. I used only Python's built-in modules
 I chose a small retail shop because sales data is easy to understand. A shop
 owner often has a CSV file but no quick way to see the totals. With this
 program the owner can see them without opening Excel. The program takes the
-column names from the file itself, so other CSV files with a header row
-should work too (I only tested it with the sales file).
+column names from the file itself.
 
 ## Installation
 
