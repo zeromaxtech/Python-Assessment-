@@ -12,10 +12,10 @@ py main.py
 
 ## About this project
 
-This is my Python project for the Gisma programming module. It is a small
-command-line program for a shop's sales data. You load a CSV file, and then
-you can see total sales by category or by month, search for a word in any
-column, or print the first rows. I used only Python's built-in modules
+ It is a small command-line program for a shop's sales data. 
+You load a CSV file, and thenyou can see total sales by category or by month,
+search for a word in any column, or print the first rows.
+I used only Python's built-in modules
 (`csv`, `os` and `re`).
 
 ## Purpose
