@@ -1,7 +1,7 @@
 """pivot table using the databse and show available data to form pivot table ."""
 
 
-class pivot:
+class Pivot:
     
 #intialize
     def __init__(self):
@@ -53,7 +53,7 @@ if __name__ == "__main__":
     from csv_loader import CsvLoader
     loader = CsvLoader()
     loader.load_csv("retail_sales_dataset.csv")
-    p = pivot()
+    p = Pivot()
     print(p.get_columns(loader.rows))
     print(p.build(loader.rows, "Product Category", "Total Amount"))
     print(p.grand_total())
