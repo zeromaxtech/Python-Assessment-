@@ -1,4 +1,4 @@
-# Retail Sales CLI
+# Database Analyst CLI
 
 ## Quick start
 
