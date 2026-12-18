@@ -3,6 +3,12 @@
 
 class Display:
     """Handles all console output."""
+    
+    def __init__(self):
+        self.offset = 0
+
+    def reset_offset(self):
+        self.offset = 0
 
     def show_menu(self):
         # print the main menu
@@ -29,15 +35,31 @@ class Display:
             print(f"{key:<20}{result[key]:.2f}")
         print(f"{'TOTAL':<20}{total:.2f}")
 
-    def show_rows(self, rows, columns, limit):
-        # print the first rows as a simple table
-        header = ""
-        for col in columns:
-            header += col[:12].ljust(14)
-        print(header)
-        for row in rows[:limit]:
-            line = ""
-            for col in columns:
-                line += str(row[col])[:12].ljust(14)
+    def show_rows(self, rows, columns, page_size=None, reset=False):
+        if reset:
+            self.offset = 0
+
+        total = len(rows)
+        if total == 0:
+            print("No rows to display.")
+            return
+
+        step = page_size or self.PAGE_SIZE
+
+        if self.offset >= total:
+            self.offset = 0
+
+        start = self.offset
+        end = min(start + step, total)
+        batch = rows[start:end]
+
+        header = " | ".join(f"{col[:15]:<15}" for col in columns)
+        print(f"\n{header}")
+        print("-" * len(header))
+
+        for row in batch:
+            line = " | ".join(f"{str(row.get(col, ''))[:15]:<15}" for col in columns)
             print(line)
-        print(f"\nShowing {min(limit, len(rows))} of {len(rows)} rows.")
+
+        print(f"Showing {start + 1}-{end} of {total} rows.")
+        self.offset = end if end < total else 0
