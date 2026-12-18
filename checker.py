@@ -48,18 +48,3 @@ class Checker:
                 bad += 1
             return bad
 
-if __name__ == "__main__":
-    c = Checker()
-    print(c.is_date("2023-11-24"), c.is_date("24-11-2023"))
-    print(c.is_number("12.5"), c.is_number("abc"))
-    print(c.is_csv_name("retail_sales_dataset.csv"),
-          c.is_csv_name("retail_sales_dataset"))
-    print(c.is_clean_text("Beauty"), c.is_clean_text("@@@"))
-    print(c.is_empty("   "), c.is_empty("a"))
-    print(repr(c.clean_text("  Beauty    care  ")))
-    from csv_loader import CsvLoader
-    loader = CsvLoader()
-    loader.load_csv("retail_sales_dataset.csv")
-    print(c.count_bad(loader.rows, "Date", "date"))
-    print(c.count_bad(loader.rows, "Total Amount", "number"))
-    print(c.count_bad(loader.rows, "Gender", "number"))
