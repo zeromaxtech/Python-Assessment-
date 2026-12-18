@@ -53,12 +53,12 @@ class Display:
         end = min(start + step, total)
         batch = rows[start:end]
 
-        header = " | ".join(f"{col[:15]:<15}" for col in columns)
+        header = "  ".join(f"{col[:15]:<15}" for col in columns)
         print(f"\n{header}")
         print("-" * len(header))
 
         for row in batch:
-            line = " | ".join(f"{str(row.get(col, ''))[:15]:<15}" for col in columns)
+            line = " ".join(f"{str(row.get(col, ''))[:15]:<15}" for col in columns)
             print(line)
 
         print(f"Showing {start + 1}-{end} of {total} rows.")
