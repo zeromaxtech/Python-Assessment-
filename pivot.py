@@ -49,15 +49,4 @@ class Pivot:
 
 
 
-if __name__ == "__main__":
-    from csv_loader import CsvLoader
-    loader = CsvLoader()
-    loader.load_csv("retail_sales_dataset.csv")
-    p = Pivot()
-    print(p.get_columns(loader.rows))
-    print(p.build(loader.rows, "Product Category", "Total Amount"))
-    print(p.grand_total())
-    print(len(p.search(loader.rows, "Product Category", "Electronics")))
 
-
-            
