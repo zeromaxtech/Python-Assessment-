@@ -41,10 +41,3 @@ class CsvLoader:
         """Remove old rows so reloading does not double them."""
         self.rows = []
 
-
-if __name__ == "__main__":
-    loader = CsvLoader()
-    loader.load_csv("retail_sales_dataset.csv")
-    print("Row count:", loader.get_row_count())
-    print("First row:", loader.rows[0] if loader.rows else "No data")
-    loader.load_csv("wrong.csv")
