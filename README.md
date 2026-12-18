@@ -1,4 +1,4 @@
-# CSV Data Analyser
+# Sales Data Analyser
 
 ## Quick start
 
